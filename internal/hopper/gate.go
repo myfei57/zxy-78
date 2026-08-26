@@ -14,7 +14,7 @@ func (s *Service) GateOpen() bool {
 func (s *Service) Gate() error {
 	s.mu.Lock()
 	s.gate = true
-	var err error
+	err := s.st.Put(store.KeyHopperGate, true)
 	s.mu.Unlock()
 	if err != nil {
 		return err

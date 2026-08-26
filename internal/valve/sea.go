@@ -14,6 +14,9 @@ type HopperGate interface {
 var ErrGateClosed = errors.New("valve: hopper gate not open")
 
 func (s *Service) OpenSea(hp HopperGate) error {
+	if !hp.GateOpen() {
+		return ErrGateClosed
+	}
 	s.mu.Lock()
 	s.sea = true
 	err := s.st.Put(store.KeyValveSea, true)
@@ -25,6 +28,9 @@ func (s *Service) OpenSea(hp HopperGate) error {
 }
 
 func (s *Service) ReopenSea(hp HopperGate) error {
+	if !hp.GateOpen() {
+		return ErrGateClosed
+	}
 	s.mu.Lock()
 	s.sea = true
 	err := s.st.Put(store.KeyValveSea, true)
