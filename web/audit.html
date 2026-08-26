@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DredgeShip 审计</title>
+</head>
+<body>
+<h1>审计与操作记录</h1>
+<nav><a href="/">总览</a> <a href="/operations.html">操作</a> <a href="/lines.html">测线</a> <a href="/audit.html">审计</a></nav>
+<table border="1">
+<thead><tr><th>序号</th><th>事件</th><th>负载</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<script>
+async function refresh() {
+  const data = await fetch('/api/audit?limit=50').then(r => r.json());
+  const rows = data.records.map(rec =>
+    '<tr><td>' + rec.Seq + '</td><td>' + rec.Topic + '</td><td>' + JSON.stringify(rec.Payload) + '</td></tr>'
+  ).join('');
+  document.getElementById('rows').innerHTML = rows;
+}
+setInterval(refresh, 5000);
+refresh();
+</script>
+</body>
+</html>
