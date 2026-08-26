@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DredgeShip 测线</title>
+</head>
+<body>
+<h1>测线计划</h1>
+<nav><a href="/">总览</a> <a href="/operations.html">操作</a> <a href="/lines.html">测线</a> <a href="/audit.html">审计</a></nav>
+<p id="line">加载中...</p>
+<button onclick="post('/api/pos/line/done')">测线完成</button>
+<button onclick="post('/api/pos/line/next', {id: 'L' + Date.now()})">下一条测线</button>
+<script>
+async function refresh() {
+  const [state, line] = await Promise.all([
+    fetch('/api/state').then(r => r.json()),
+    fetch('/api/drag/line').then(r => r.json())
+  ]);
+  document.getElementById('line').textContent = JSON.stringify({pos: state.Pos, drag: state.Drag, schedule: line}, null, 2);
+}
+async function post(path, body) {
+  const resp = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: body ? JSON.stringify(body) : '{}'
+  });
+  await refresh();
+}
+setInterval(refresh, 3000);
+refresh();
+</script>
+</body>
+</html>
