@@ -30,5 +30,8 @@ func (s *Service) Head(ds DensitySource, reading float64) Verdict {
 
 func (s *Service) WireBaselineRefresh() {
 	s.bus.Subscribe(event.TopicSnapshot, func(topic string, payload any) {
+		s.mu.Lock()
+		s.offsetSet = false
+		s.mu.Unlock()
 	})
 }
