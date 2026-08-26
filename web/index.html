@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DredgeShip 总览</title>
+</head>
+<body>
+<h1>DredgeShip 疏浚船吸排泥与测线控制平台</h1>
+<nav><a href="/">总览</a> <a href="/operations.html">操作</a> <a href="/lines.html">测线</a> <a href="/audit.html">审计</a></nav>
+<h2>实时状态</h2>
+<pre id="state">加载中...</pre>
+<script>
+async function refresh() {
+  const resp = await fetch('/api/state');
+  const view = await resp.json();
+  document.getElementById('state').textContent = JSON.stringify(view, null, 2);
+}
+setInterval(refresh, 3000);
+refresh();
+</script>
+</body>
+</html>
