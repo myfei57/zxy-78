@@ -20,8 +20,14 @@ func (s *Service) BeginLine(id string) error {
 	if s.latch {
 		return ErrLatched
 	}
+	// Persist the latch before marking the line as started. If the save fails we
+	// must not flip the in-memory latch: otherwise the console sees a 200 and the
+	// survey line looks started, while the latch is wedged true and every later
+	// line fails with ErrLatched. Surface the failure instead.
+	if err := s.st.Put(store.KeyPosLatch, true); err != nil {
+		return err
+	}
 	s.latch = true
 	s.active = id
-	_ = s.st.Put(store.KeyPosLatch, true)
 	return nil
 }
