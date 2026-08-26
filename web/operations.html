@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DredgeShip 操作台</title>
+</head>
+<body>
+<h1>操作台</h1>
+<nav><a href="/">总览</a> <a href="/operations.html">操作</a> <a href="/lines.html">测线</a> <a href="/audit.html">审计</a></nav>
+<p id="result">未执行操作</p>
+<button onclick="post('/api/jet/open')">开冲水</button>
+<button onclick="post('/api/pump/start')">启泵</button>
+<button onclick="post('/api/hopper/gate')">开泥门</button>
+<button onclick="post('/api/valve/sea')">开海水阀</button>
+<button onclick="post('/api/overflow/close')">关溢流门</button>
+<button onclick="post('/api/pump/stop')">停泵</button>
+<button onclick="post('/api/pump/shutdown')">停机</button>
+<button onclick="post('/api/drag/lift')">抬臂</button>
+<button onclick="post('/api/dens/calibrate', {baseline: 1090})">密度标定 1090</button>
+<script>
+async function post(path, body) {
+  const resp = await fetch(path, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: body ? JSON.stringify(body) : '{}'
+  });
+  document.getElementById('result').textContent = path + ' => ' + resp.status + ' ' + await resp.text();
+}
+</script>
+</body>
+</html>
